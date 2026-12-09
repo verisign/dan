@@ -12,17 +12,10 @@ def discover_aidisca(domain_name: str, server: str | None = None) -> list[AIDISC
     if server:
         resolver.nameservers = [server]
 
-    try:
-        answers = resolver.resolve(
-            domain_name,
-            dns.rdatatype.from_text(AIDISCA_TYPE_NAME),
-        )
-    except dns.resolver.NoAnswer:
-        # Temporary fallback during RR type migration.
-        answers = resolver.resolve(
-            domain_name,
-            dns.rdatatype.from_text("TYPE65417"),
-        )
+    answers = resolver.resolve(
+        domain_name,
+        dns.rdatatype.from_text(AIDISCA_TYPE_NAME),
+    )
 
     records = []
 
@@ -39,17 +32,10 @@ def discover_aiindex(domain_name: str, server: str | None = None) -> list[AIINDE
     if server:
         resolver.nameservers = [server]
 
-    try:
-        answers = resolver.resolve(
-            domain_name,
-            dns.rdatatype.from_text(AIINDEX_TYPE_NAME),
-        )
-    except dns.resolver.NoAnswer:
-        # Temporary fallback during RR type migration.
-        answers = resolver.resolve(
-            domain_name,
-            dns.rdatatype.from_text("TYPE65418"),
-        )
+    answers = resolver.resolve(
+        domain_name,
+        dns.rdatatype.from_text(AIINDEX_TYPE_NAME),
+    )
 
     records = []
 
