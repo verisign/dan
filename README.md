@@ -151,8 +151,6 @@ Suppose you want to discover a previously published MCP agent:
     ```
 The discovery tool performs DNS lookups for published DAN resource records and presents the extracted metadata in human-readable format.
 
-> **Note:** During the transition to the IANA-assigned RR type codes (265 and 266), `dan-discover` temporarily falls back to the previous private-use RR type codes (65417 and 65418) if no record of the corresponding new type is found. `dan-gen` uses only the IANA-assigned RR type codes.
-
 ---
 
 # AI Agent Metadata Extraction
